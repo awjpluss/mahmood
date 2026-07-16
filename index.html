@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محمود العري | متخصص إدارة أعمال - بورتفوليو تفاعلي ثلاثي الأبعاد</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            dark: '#0b1329',
+                            card: '#1c2541'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts (Cairo) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #0b1329 0%, #1c2541 50%, #0b1329 100%);
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism Classes */
+        .glass {
+            background: rgba(28, 37, 65, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-strong {
+            background: rgba(28, 37, 65, 0.85);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0b1329;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #0ea5e9;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0284c7;
+        }
+
+        /* Animated Mesh Background elements */
+        .mesh-gradient-1 {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(14, 165, 233, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+            top: -10%;
+            left: -10%;
+            z-index: 0;
+            pointer-events: none;
+            animation: pulse-slow 15s infinite alternate;
+        }
+
+        .mesh-gradient-2 {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+            bottom: -10%;
+            right: -10%;
+            z-index: 0;
+            pointer-events: none;
+            animation: pulse-slow 20s infinite alternate-reverse;
+        }
+
+        @keyframes pulse-slow {
+            0% {
+                transform: scale(1) translate(0px, 0px);
+            }
+
+            50% {
+                transform: scale(1.1) translate(30px, -30px);
+            }
+
+            100% {
+                transform: scale(1) translate(0px, 0px);
+            }
+        }
+
+        /* Shine Effect */
+        .shine-effect {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .shine-effect::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 30%;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.13);
+            transform: rotate(30deg);
+            transition: none;
+        }
+
+        .shine-effect:hover::after {
+            left: 120%;
+            transition: all 0.7s ease-in-out;
+        }
+
+        /* Soft neon shadow */
+        .neon-shadow {
+            box-shadow: 0 0 25px rgba(14, 165, 233, 0.35);
+        }
+
+        /* CSS for 3D card perspective hover effect */
+        .card-3d {
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
+            transform-style: preserve-3d;
+        }
+
+        .card-3d-content {
+            transform: translateZ(20px);
+        }
+    </style>
+</head>
+
+<body class="text-slate-100 min-h-screen relative flex flex-col justify-between">
+
+    <!-- الخلفيات المتحركة الفاخرة -->
+    <div class="mesh-gradient-1"></div>
+    <div class="mesh-gradient-2"></div>
+
+    <!-- نافبار علوي زجاجي متجاوب -->
+    <header class="sticky top-0 w-full z-50 px-4 py-3 glass border-b border-white/10">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <!-- الشعار / الاسم ثنائي الأبعاد بروعة -->
+            <div class="flex items-center space-x-reverse space-x-2">
+                <div
+                    class="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-500 to-indigo-600 flex items-center justify-center text-white font-black text-xl shadow-lg neon-shadow">
+                    م
+                </div>
+                <span
+                    class="text-lg font-bold tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-200 to-sky-400">محمود
+                    العري</span>
+            </div>
+
+            <!-- معلومات التواصل المباشرة والسريعة -->
+            <div class="flex items-center space-x-reverse space-x-3">
+                <a href="https://wa.me/966553943100?text=مرحباً%20أستاذ%20محمود%20قرأت%20ملفك%20الشخصي%20وأريد%20التواصل%20معك"
+                    class="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white rounded-full text-xs md:text-sm font-semibold transition-all shadow-md transform hover:-translate-y-0.5 active:translate-y-0">
+                    <i class="fab fa-whatsapp text-base"></i>
+                    <span class="hidden sm:inline">وظّفني الآن</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الأساسي -->
+    <main
+        class="max-w-6xl w-full mx-auto px-4 py-8 relative z-10 flex-grow grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- العمود الجانبي: كرت الهوية الشخصية 3D (4 أعمدة) -->
+        <section class="lg:col-span-5 w-full flex flex-col gap-6" id="profile-card-container">
+            <div class="glass rounded-3xl p-6 relative overflow-hidden card-3d shadow-2xl group border border-white/10"
+                id="interactive-card">
+
+                <!-- وسم يمني الهوية والتميز الإداري -->
+                <div
+                    class="absolute top-4 right-4 bg-sky-500/10 border border-sky-400/30 text-sky-300 text-xs px-3 py-1 rounded-full font-bold">
+                    إدارة وأعمال 🚀
+                </div>
+
+                <!-- صورة الـ Avatar الفاخرة مع تأثير زجاجي دائري -->
+                <div class="flex flex-col items-center mt-6 text-center card-3d-content">
+                    <div
+                        class="relative w-36 h-36 md:w-40 md:h-40 rounded-full p-1.5 bg-gradient-to-tr from-sky-500 via-indigo-500 to-emerald-400 mb-6 shadow-xl">
+                        <div
+                            class="w-full h-full rounded-full bg-brand-dark overflow-hidden flex items-center justify-center">
+                            <!-- استخدام صورة افتراضية فاخرة تليق بمتخصص إدارة أعمال -->
+                            <img src="https://drive.google.com/file/d/1Gjz5ojRAuJh0J6pAErsKBLdSmKQY7muJ/view?usp=sharing"
+                                alt="محمود العري" class="w-full h-full object-cover"
+                                onerror="this.src='https://ui-avatars.com/api/?name=محمود+العري&background=0ea5e9&color=fff&size=256'">
+                        </div>
+                        <!-- شارة متوفر للعمل -->
+                        <div class="absolute bottom-1 right-2 w-5 h-5 bg-emerald-500 border-4 border-brand-dark rounded-full shadow-lg pulse-badge"
+                            title="متاح للعمل فوراً"></div>
+                    </div>
+
+                    <h1 class="text-3xl font-extrabold text-white mb-2 tracking-tight">محمود العري</h1>
+                    <p class="text-sky-400 font-bold text-sm md:text-base tracking-widest uppercase mb-4">متخصص إدارة
+                        أعمال</p>
+
+                    <div class="w-20 h-1 bg-gradient-to-r from-sky-500 to-indigo-500 rounded-full mb-6"></div>
+
+                    <!-- الأهداف والملخص التنفيذي -->
+                    <p class="text-sm text-slate-300 leading-relaxed max-w-sm mb-6">
+                        خبرة متكاملة في <span class="text-white font-semibold">الإدارة المالية، التشغيلية وسلاسل
+                            التوريد</span>. كفاءة استثنائية في تخطيط وتحليل التكاليف وتطوير الهياكل التنظيمية بالمؤسسات
+                        لضمان أعلى فاعلية تشغيلية.
+                    </p>
+                </div>
+
+                <!-- معلومات التواصل التفاعلية السريعة (واتساب مباشر وبجودة عالية) -->
+                <div class="border-t border-white/10 pt-6 space-y-4 text-sm card-3d-content">
+
+                    <!-- الرقم للواتساب -->
+                    <a href="https://wa.me/966553943100?text=مرحباً%20أستاذ%20محمود%20العري،%20نود%20مراجعة%20تفاصيل%20توظيفك"
+                        class="flex items-center gap-4 p-3 rounded-2xl bg-white/5 hover:bg-emerald-500/10 hover:border-emerald-500/20 border border-transparent transition-all group">
+                        <div
+                            class="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-400 group-hover:bg-emerald-500 group-hover:text-white transition-all">
+                            <i class="fab fa-whatsapp text-lg"></i>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-[11px] text-slate-400">الهاتف (واتساب مباشر)</p>
+                            <p class="text-sm font-bold text-slate-200 dir-ltr">+966 55 394 3100</p>
+                        </div>
+                    </a>
+
+                    <!-- الجيميل محول للواتساب أو البريد مباشرة -->
+                    <a href="mailto:Mahmoodalari4@email.com"
+                        class="flex items-center gap-4 p-3 rounded-2xl bg-white/5 hover:bg-sky-500/10 hover:border-sky-500/20 border border-transparent transition-all group">
+                        <div
+                            class="w-10 h-10 rounded-xl bg-sky-500/10 flex items-center justify-center text-sky-400 group-hover:bg-sky-500 group-hover:text-white transition-all">
+                            <i class="far fa-envelope text-lg"></i>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-[11px] text-slate-400">البريد الإلكتروني</p>
+                            <p class="text-sm font-bold text-slate-200">Mahmoodalari4@email.com</p>
+                        </div>
+                    </a>
+
+                    <!-- الإقامة الديموغرافية -->
+                    <div class="flex items-center gap-4 p-3 rounded-2xl bg-white/5 border border-transparent">
+                        <div
+                            class="w-10 h-10 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-400">
+                            <i class="fas fa-map-marker-alt text-lg"></i>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-[11px] text-slate-400">الإقامة الحالية</p>
+                            <p class="text-sm font-bold text-slate-200">الرياض - المملكة العربية السعودية</p>
+                        </div>
+                    </div>
+
+                    <!-- الجنسية والحالة الإجتماعية -->
+                    <div class="grid grid-cols-2 gap-3 pt-2">
+                        <div class="bg-white/5 p-3 rounded-xl text-center border border-transparent">
+                            <p class="text-[10px] text-slate-400 mb-0.5">الجنسية</p>
+                            <p class="text-xs font-bold text-slate-200">يمني 🇾🇪</p>
+                        </div>
+                        <div class="bg-white/5 p-3 rounded-xl text-center border border-transparent">
+                            <p class="text-[10px] text-slate-400 mb-0.5">الحالة الاجتماعية</p>
+                            <p class="text-xs font-bold text-slate-200">عازب 💍</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- العمود الرئيسي: الأقسام والمساعد الذكي (7 أعمدة) -->
+        <section class="lg:col-span-7 w-full flex flex-col gap-6">
+
+            <!-- أداة المساعد الذكي المدمج (Interactive AI Recruiter Chat) -->
+            <div class="glass rounded-3xl p-6 border border-sky-500/30 shadow-xl relative overflow-hidden"
+                id="ai-chat-card">
+                <div class="absolute -top-12 -left-12 w-32 h-32 bg-sky-500/10 rounded-full blur-xl"></div>
+
+                <div class="flex justify-between items-center mb-4 relative z-10">
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="w-9 h-9 rounded-full bg-gradient-to-r from-sky-400 to-indigo-500 flex items-center justify-center text-white text-sm animate-pulse">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-md font-bold text-white flex items-center gap-2">
+                                المساعد المهني الذكي لتوظيف محمود
+                                <span
+                                    class="bg-emerald-500/20 text-emerald-400 text-[9px] px-2 py-0.5 rounded-full font-bold">نشط
+                                    بالكامل</span>
+                            </h3>
+                            <p class="text-xs text-slate-400">اطرح سؤالاً عن خبرات محمود أو اضغط على الاقتراحات السريعة
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- شاشة الدردشة والتفاعل -->
+                <div class="bg-black/20 rounded-2xl p-4 h-52 overflow-y-auto mb-4 border border-white/5 flex flex-col gap-3 text-xs md:text-sm"
+                    id="chat-messages">
+                    <div
+                        class="bg-sky-500/10 border border-sky-400/20 p-3 rounded-2xl max-w-[85%] self-start text-slate-200">
+                        مرحباً بك! أنا المساعد الذكي الخاص بـ <strong>محمود العري</strong>. كيف يمكنني مساعدتك اليوم في
+                        تسهيل اتخاذ قرار توظيفه في شركتكم؟ المهارات؟ الخبرات السابقة؟ أم لغات التواصل؟
+                    </div>
+                </div>
+
+                <!-- مقترحات الأسئلة السريعة (قوية جداً لتفاعل فوري) -->
+                <div class="flex flex-wrap gap-2 mb-3">
+                    <button onclick="askAI('ما هي خبرات محمود في المحاسبة والصرافة؟')"
+                        class="bg-white/5 hover:bg-sky-500/20 border border-white/10 hover:border-sky-500/30 text-slate-300 text-xs px-3 py-1.5 rounded-full transition-all">
+                        💼 خبرات المحاسبة
+                    </button>
+                    <button onclick="askAI('ما هي شهاداته الأكاديمية والتدريبية؟')"
+                        class="bg-white/5 hover:bg-sky-500/20 border border-white/10 hover:border-sky-500/30 text-slate-300 text-xs px-3 py-1.5 rounded-full transition-all">
+                        🎓 الشهادات والدراسة
+                    </button>
+                    <button onclick="askAI('ما المهارات الشخصية والتقنية لديه؟')"
+                        class="bg-white/5 hover:bg-sky-500/20 border border-white/10 hover:border-sky-500/30 text-slate-300 text-xs px-3 py-1.5 rounded-full transition-all">
+                        🛠️ المهارات والأدوات
+                    </button>
+                    <button onclick="askAI('كيف يمكنني الاتصال به وتوظيفه فوراً؟')"
+                        class="bg-white/5 hover:bg-emerald-500/20 border border-white/10 hover:border-emerald-500/30 text-slate-300 text-xs px-3 py-1.5 rounded-full transition-all">
+                        📞 التواصل السريع معه
+                    </button>
+                </div>
+
+                <!-- صندوق إدخال السؤال المخصص -->
+                <div class="flex gap-2">
+                    <input type="text" id="ai-input"
+                        placeholder="اكتب سؤالك هنا عن محمود... (مثال: ما مستواه باللغة الإنجليزية؟)"
+                        class="flex-grow bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-sky-500/50 transition-all">
+                    <button onclick="handleCustomQuestion()"
+                        class="bg-sky-500 hover:bg-sky-400 text-white rounded-xl px-5 flex items-center justify-center transition-all">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ألسنة التنقل والمحتوى المبوب -->
+            <div class="glass rounded-3xl p-6 border border-white/10">
+
+                <!-- التبويبات -->
+                <div class="flex border-b border-white/10 mb-6 pb-2 gap-4 overflow-x-auto">
+                    <button onclick="switchTab('experience')" id="tab-experience"
+                        class="tab-btn pb-3 text-sm md:text-md font-bold text-sky-400 border-b-2 border-sky-400 transition-all flex items-center gap-2">
+                        <i class="fas fa-briefcase"></i> الخبرات العملية
+                    </button>
+                    <button onclick="switchTab('education')" id="tab-education"
+                        class="tab-btn pb-3 text-sm md:text-md font-bold text-slate-400 hover:text-white transition-all flex items-center gap-2">
+                        <i class="fas fa-graduation-cap"></i> التعليم والشهادات
+                    </button>
+                    <button onclick="switchTab('skills')" id="tab-skills"
+                        class="tab-btn pb-3 text-sm md:text-md font-bold text-slate-400 hover:text-white transition-all flex items-center gap-2">
+                        <i class="fas fa-tools"></i> المهارات واللغات
+                    </button>
+                </div>
+
+                <!-- تبويب الخبرات -->
+                <div id="content-experience" class="tab-content space-y-6">
+                    <!-- خبرة محاسب -->
+                    <div
+                        class="p-5 rounded-2xl bg-white/5 border border-white/5 hover:border-sky-500/20 transition-all duration-300 relative overflow-hidden group">
+                        <div class="absolute top-0 left-0 w-2 h-full bg-gradient-to-b from-sky-500 to-indigo-600"></div>
+                        <div class="flex justify-between items-start flex-wrap gap-2 mb-3">
+                            <div>
+                                <h4 class="text-lg font-bold text-white group-hover:text-sky-400 transition-colors">
+                                    محاسب مالي</h4>
+                                <p class="text-sm text-sky-300">مفتاح للصرافة والتحويلات - فرع عدن</p>
+                            </div>
+                            <span
+                                class="text-xs font-semibold px-3 py-1 rounded-full bg-sky-500/10 text-sky-400 border border-sky-400/20">2023م</span>
+                        </div>
+                        <ul class="space-y-2 text-sm text-slate-300 list-disc list-inside">
+                            <li>إدارة العمليات المالية والقيود اليومية وصندوق الخزينة بدقة تامة.</li>
+                            <li>تنفيذ عمليات التحويلات المالية المحلية والدولية ومتابعة مطابقة أرصدة الحسابات.</li>
+                            <li>إعداد وإصدار التقارير المالية الدورية لضمان نزاهة ومطابقة السجلات المصرفية.</li>
+                        </ul>
+                    </div>
+
+                    <!-- خبرة كاشير -->
+                    <div
+                        class="p-5 rounded-2xl bg-white/5 border border-white/5 hover:border-indigo-500/20 transition-all duration-300 relative overflow-hidden group">
+                        <div class="absolute top-0 left-0 w-2 h-full bg-gradient-to-b from-indigo-500 to-purple-600">
+                        </div>
+                        <div class="flex justify-between items-start flex-wrap gap-2 mb-3">
+                            <div>
+                                <h4 class="text-lg font-bold text-white group-hover:text-indigo-400 transition-colors">
+                                    كاشير ومدير صندوق مالي</h4>
+                                <p class="text-sm text-indigo-300">سوبر ماركت ميني فود</p>
+                            </div>
+                            <span
+                                class="text-xs font-semibold px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-400/20">2022م</span>
+                        </div>
+                        <ul class="space-y-2 text-sm text-slate-300 list-disc list-inside">
+                            <li>إدارة عمليات نقاط البيع والمطابقة اليومية الدقيقة لحسابات المبيعات وإجمالي النقدية.</li>
+                            <li>تنظيم سجلات العهد المالية والتنسيق التام بين حركة الصندوق والنقدية المسلّمة.</li>
+                            <li>تقديم أعلى جودة خدمة في التعامل المباشر مع العملاء وحل تحديات الدفع الإلكتروني والنقدي.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- تبويب التعليم والشهادات -->
+                <div id="content-education" class="tab-content hidden space-y-6">
+                    <!-- بكالوريوس -->
+                    <div
+                        class="p-5 rounded-2xl bg-white/5 border border-white/5 hover:border-emerald-500/20 transition-all duration-300 relative overflow-hidden group">
+                        <div class="absolute top-0 left-0 w-2 h-full bg-gradient-to-b from-emerald-500 to-teal-600">
+                        </div>
+                        <div class="flex justify-between items-start flex-wrap gap-2 mb-2">
+                            <div>
+                                <h4 class="text-lg font-bold text-white group-hover:text-emerald-400 transition-colors">
+                                    بكالوريوس إدارة أعمال</h4>
+                                <p class="text-sm text-slate-400">جامعة الملكة أروى</p>
+                            </div>
+                            <span
+                                class="text-xs font-semibold px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-400/20">2021
+                                - 2022م</span>
+                        </div>
+                    </div>
+
+                    <!-- شهادات معهد فوريو الأمريكي مجمعة -->
+                    <div class="p-5 rounded-2xl bg-white/5 border border-white/5">
+                        <h4 class="text-md font-bold text-sky-400 mb-4 flex items-center gap-2">
+                            <i class="fas fa-certificate text-indigo-400"></i>
+                            الدبلومات المهنية والبرامج التخصصية (معهد فوريو الأمريكي):
+                        </h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-black/20 p-3.5 rounded-xl border border-white/5">
+                                <p class="text-xs text-slate-400">2014 - 2015م</p>
+                                <p class="text-sm font-bold text-white">دبلوم اللغة الإنجليزية المكثف</p>
+                            </div>
+                            <div class="bg-black/20 p-3.5 rounded-xl border border-white/5">
+                                <p class="text-xs text-slate-400">2015 - 2016م</p>
+                                <p class="text-sm font-bold text-white">شهادة دبلوم الحاسوب الشامل</p>
+                            </div>
+                            <div class="bg-black/20 p-3.5 rounded-xl border border-white/5">
+                                <p class="text-xs text-slate-400">2016 - 2017م</p>
+                                <p class="text-sm font-bold text-white">دبلوم السكرتارية التنفيذية</p>
+                            </div>
+                            <div class="bg-black/20 p-3.5 rounded-xl border border-white/5">
+                                <p class="text-xs text-slate-400">2017 - 2018م</p>
+                                <p class="text-sm font-bold text-white">دبلوم الإسعافات الأولية</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ثانوية عامة -->
+                    <div class="p-5 rounded-2xl bg-white/5 border border-white/5 flex justify-between items-center">
+                        <div>
+                            <h4 class="text-sm font-bold text-white">الثانوية العامة - القسم العلمي</h4>
+                            <p class="text-xs text-slate-400">بتقدير ممتاز ومؤهل علمي صلب</p>
+                        </div>
+                        <span class="text-xs font-semibold px-3 py-1 rounded-full bg-white/10 text-slate-300">2015 -
+                            2016م</span>
+                    </div>
+                </div>
+
+                <!-- تبويب المهارات واللغات -->
+                <div id="content-skills" class="tab-content hidden space-y-6">
+                    <!-- مهارات تقنية -->
+                    <div>
+                        <h4 class="text-md font-bold text-sky-400 mb-3 flex items-center gap-2">
+                            <i class="fas fa-laptop-code"></i> المهارات التقنية والعملية
+                        </h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-white/5 p-4 rounded-xl border border-white/5">
+                                <div class="flex justify-between text-sm mb-1">
+                                    <span class="text-white font-bold">حزمة مايكروسوفت أوفيس (Excel, Word,
+                                        PowerPoint)</span>
+                                    <span class="text-sky-400">95%</span>
+                                </div>
+                                <div class="w-full bg-white/10 h-2 rounded-full overflow-hidden">
+                                    <div class="bg-gradient-to-r from-sky-500 to-indigo-500 h-full rounded-full"
+                                        style="width: 95%"></div>
+                                </div>
+                            </div>
+
+                            <div class="bg-white/5 p-4 rounded-xl border border-white/5">
+                                <div class="flex justify-between text-sm mb-1">
+                                    <span class="text-white font-bold">المحاسبة المالیة والتصميم المالي والتدقيق</span>
+                                    <span class="text-sky-400">90%</span>
+                                </div>
+                                <div class="w-full bg-white/10 h-2 rounded-full overflow-hidden">
+                                    <div class="bg-gradient-to-r from-sky-500 to-indigo-500 h-full rounded-full"
+                                        style="width: 90%"></div>
+                                </div>
+                            </div>
+
+                            <div class="bg-white/5 p-4 rounded-xl border border-white/5">
+                                <div class="flex justify-between text-sm mb-1">
+                                    <span class="text-white font-bold">العروض التقديمية الاحترافية وقنوات الاتصال</span>
+                                    <span class="text-sky-400">88%</span>
+                                </div>
+                                <div class="w-full bg-white/10 h-2 rounded-full overflow-hidden">
+                                    <div class="bg-gradient-to-r from-sky-500 to-indigo-500 h-full rounded-full"
+                                        style="width: 88%"></div>
+                                </div>
+                            </div>
+
+                            <div class="bg-white/5 p-4 rounded-xl border border-white/5">
+                                <div class="flex justify-between text-sm mb-1">
+                                    <span class="text-white font-bold">الهياكل التنظيمية وتطوير النظم الإدارية</span>
+                                    <span class="text-sky-400">92%</span>
+                                </div>
+                                <div class="w-full bg-white/10 h-2 rounded-full overflow-hidden">
+                                    <div class="bg-gradient-to-r from-sky-500 to-indigo-500 h-full rounded-full"
+                                        style="width: 92%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- مهارات شخصية ولغات -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
+                        <div>
+                            <h4 class="text-md font-bold text-indigo-400 mb-3 flex items-center gap-2">
+                                <i class="fas fa-users-cog"></i> المهارات الشخصية والقيادية
+                            </h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span
+                                    class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-indigo-500/10 border border-indigo-400/20 text-indigo-300">التفاوض
+                                    المالي الفعال</span>
+                                <span
+                                    class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-indigo-500/10 border border-indigo-400/20 text-indigo-300">فن
+                                    التواصل مع العملاء</span>
+                                <span
+                                    class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-indigo-500/10 border border-indigo-400/20 text-indigo-300">إدارة
+                                    الوقت وحل الأزمات والصراعات</span>
+                                <span
+                                    class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-indigo-500/10 border border-indigo-400/20 text-indigo-300">الصبر
+                                    العالي وضبط النفس</span>
+                                <span
+                                    class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-indigo-500/10 border border-indigo-400/20 text-indigo-300">الاستماع
+                                    النشط وتلبية المتطلبات</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="text-md font-bold text-emerald-400 mb-3 flex items-center gap-2">
+                                <i class="fas fa-language"></i> اللغات والتواصل الدولي
+                            </h4>
+                            <div class="space-y-3">
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1 text-slate-300">
+                                        <span>اللغة العربية (اللغة الأم)</span>
+                                        <span>100%</span>
+                                    </div>
+                                    <div class="w-full bg-white/10 h-1.5 rounded-full overflow-hidden">
+                                        <div class="bg-emerald-500 h-full rounded-full" style="width: 100%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1 text-slate-300">
+                                        <span>اللغة الإنجليزية (مهارة ممتازة ومثبتة بدبلوم معتمد)</span>
+                                        <span>85%</span>
+                                    </div>
+                                    <div class="w-full bg-white/10 h-1.5 rounded-full overflow-hidden">
+                                        <div class="bg-emerald-500 h-full rounded-full" style="width: 85%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- فوتر فاخر -->
+    <footer
+        class="w-full py-6 mt-12 bg-brand-dark/80 backdrop-blur border-t border-white/5 text-center text-xs text-slate-500">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
+            <p>© 2026 محمود العري. جميع الحقوق محفوظة كبورتفوليو رقمي مخصص.</p>
+            <p class="flex items-center gap-2">
+                صُنع بشغف لتمثيل هوية متميزة في إدارة الأعمال 💼
+            </p>
+        </div>
+    </footer>
+
+    <!-- أكواد جافا سكريبت تفاعلية للمساعد الذكي ومؤثرات 3D على الجوال والكمبيوتر -->
+    <script>
+        // دالة تبديل التبويبات الفعالة بسلاسة وحركة
+        function switchTab(tabName) {
+            // إخفاء جميع محتويات التبويبات
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+            // سحب الأزرار وإلغاء فاعليتها
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('text-sky-400', 'border-b-2', 'border-sky-400');
+                btn.classList.add('text-slate-400');
+            });
+
+            // تفعيل التبويب المختار
+            document.getElementById('content-' + tabName).classList.remove('hidden');
+            const activeBtn = document.getElementById('tab-' + tabName);
+            activeBtn.classList.remove('text-slate-400');
+            activeBtn.classList.add('text-sky-400', 'border-b-2', 'border-sky-400');
+        }
+
+        // قاعدة معرفة المساعد الذكي المدمجة (Local AI QA Engine) لتوفير ردود فورية فائقة الذكاء
+        const knowledgeBase = [
+            {
+                keywords: ["محاسب", "المحاسبة", "صرافة", "حسابات", "خزينة", "مالية", "مفتاح"],
+                answer: "عمل الأستاذ محمود العري كمحاسب مالي في شركة (مفتاح للصرافة والتحويلات) فرع عدن لعام 2023. وقد تضمنت مهامه إدارة العمليات المالية واليومية وصندوق الخزينة، ومطابقة تسوية الحسابات المالية بكفاءة عالية مما يوفر دقة متناهية لأرصدة مؤسستكم المالية."
+            },
+            {
+                keywords: ["تعليم", "دراسة", "شهادة", "بكالوريوس", "جامعة", "أروى", "ثانوية"],
+                answer: "محمود حاصل على درجة البكالوريوس في إدارة الأعمال من (جامعة الملكة أروى) العريقة لعام 2021-2022م، وهو حاصل على الثانوية العامة من القسم العلمي (2015-2016م). بالإضافة لأربعة دبلومات مهنية مخصصة من معهد فوريو الأمريكي."
+            },
+            {
+                keywords: ["مهارات", "تقني", "شخصي", "كمبيوتر", "إكسل", "اوفيس", "office"],
+                answer: "يمتلك محمود باقة غنية من المهارات: تقنياً يتقن برامج Microsoft Office (Excel, PowerPoint, Word) والتحليل المالي والتدقيق. شخصياً يتميز بالقدرة الفائقة على التفاوض، حل الصراعات، الاستماع النشط، وإدارة الوقت والضغط بكفاءة إدارية ممتازة."
+            },
+            {
+                keywords: ["اتصال", "تواصل", "رقم", "واتس", "جوال", "إيميل", "كيف", "توظيف", "وظيفة"],
+                answer: "يمكنك توظيف محمود والاتصال به فوراً بالضغط على الأزرار الذكية الخضراء بالجانب الأيمن للتحدث معه مباشرةً على واتساب، أو الاتصال بالرقم المباشر: +966553943100 أو مراسلته فوراً عبر بريده الإلكتروني: Mahmoodalari4@email.com."
+            },
+            {
+                keywords: ["إنجليزي", "لغة", "english", "اللغات"],
+                answer: "يتحدث محمود اللغة العربية بطلاقة كلغة أم، ويمتلك مهارة ممتازة وقوية جداً في اللغة الإنجليزية مدعومة بحصوله على دبلوم مهني مكثف من معهد فوريو الأمريكي لمدة عام كامل (2014-2015م)."
+            },
+            {
+                keywords: ["كاشير", "ميني", "فود", "بيع", "شراء"],
+                answer: "شغل محمود وظيفة كاشير ومسؤول صندوق في (سوبر ماركت ميني فود) لعام 2022م، حيث أدار بنجاح عمليات التحصيل المالي ومطابقة مبيعات الصندوق اليومية وتقديم خدمة عملاء راقية حازت على رضا روّاد المنشأة."
+            }
+        ];
+
+        const defaultAnswer = "هذا سؤال رائع! يمتلك محمود العري كفاءة متميزة في إدارة الأعمال، الإدارة المالية، وتطوير الأنظمة التشغيلية. يمكنك التواصل المباشر معه على واتساب عبر الضغط على أيقونة الاتصال باليمين لمعرفة المزيد حول هذا الجانب.";
+
+        // دالة طرح الأسئلة
+        function askAI(questionText) {
+            const chatMessages = document.getElementById('chat-messages');
+
+            // إضافة سؤال المستخدم إلى صندوق الدردشة
+            const userMsgHtml = `
+                <div class="bg-white/10 p-3 rounded-2xl max-w-[85%] self-end text-slate-100 border border-white/5">
+                    ${questionText}
+                </div>
+            `;
+            chatMessages.insertAdjacentHTML('beforeend', userMsgHtml);
+
+            // تمرير لأسفل المحادثة
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            // توليد الرد بعد كتابة وهمية (Simulated Typing) لضمان تفاعل الذكاء الاصطناعي
+            const typingHtml = `
+                <div id="typing-indicator" class="bg-sky-500/10 p-3 rounded-2xl max-w-[85%] self-start text-slate-300 flex items-center gap-1">
+                    <span class="w-1.5 h-1.5 bg-sky-400 rounded-full animate-bounce"></span>
+                    <span class="w-1.5 h-1.5 bg-sky-400 rounded-full animate-bounce" style="animation-delay: 0.2s"></span>
+                    <span class="w-1.5 h-1.5 bg-sky-400 rounded-full animate-bounce" style="animation-delay: 0.4s"></span>
+                </div>
+            `;
+            chatMessages.insertAdjacentHTML('beforeend', typingHtml);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            setTimeout(() => {
+                // إزالة مؤشر الكتابة
+                const indicator = document.getElementById('typing-indicator');
+                if (indicator) indicator.remove();
+
+                // العثور على أفضل رد مطابق في الكلمات المفتاحية
+                let answerText = defaultAnswer;
+                const normalizedText = questionText.toLowerCase();
+
+                for (const item of knowledgeBase) {
+                    const match = item.keywords.some(keyword => normalizedText.includes(keyword));
+                    if (match) {
+                        answerText = item.answer;
+                        break;
+                    }
+                }
+
+                // إضافة رد المساعد الذكي
+                const aiMsgHtml = `
+                    <div class="bg-sky-500/10 border border-sky-400/20 p-3 rounded-2xl max-w-[85%] self-start text-slate-200">
+                        ${answerText}
+                    </div>
+                `;
+                chatMessages.insertAdjacentHTML('beforeend', aiMsgHtml);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            }, 1000);
+        }
+
+        // معالجة السؤال المكتوب يدوياً
+        function handleCustomQuestion() {
+            const input = document.getElementById('ai-input');
+            const text = input.value.trim();
+            if (text !== "") {
+                askAI(text);
+                input.value = "";
+            }
+        }
+
+        // دعم الضغط على زر Enter لإدخال السؤال
+        document.getElementById('ai-input').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                handleCustomQuestion();
+            }
+        });
+
+
+        // محاكاة تأثير 3D تفاعلي فاخر لكرت الهوية الشخصية (Desktop Move & Mobile Touch)
+        const card = document.getElementById('interactive-card');
+        const container = document.getElementById('profile-card-container');
+
+        if (window.innerWidth > 1024) { // تطبيق تأثير 3D عند التفاعل على الشاشات الكبيرة لتجنب تشويه العرض على الهواتف
+            container.addEventListener('mousemove', (e) => {
+                const xAxis = (window.innerWidth / 2 - e.pageX) / 45;
+                const yAxis = (window.innerHeight / 2 - e.pageY) / 45;
+                card.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+            });
+
+            container.addEventListener('mouseenter', () => {
+                card.style.transition = 'none';
+            });
+
+            container.addEventListener('mouseleave', () => {
+                card.style.transition = 'all 0.5s ease';
+                card.style.transform = `rotateY(0deg) rotateX(0deg)`;
+            });
+        }
+    </script>
+</body>
+
+</html>
